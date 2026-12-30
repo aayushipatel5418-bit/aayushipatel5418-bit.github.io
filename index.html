@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aayushi Patel, healthcare marketing</title>
-<meta name="claude:search" content="Personal marketing portfolio of Aayushi Patel. Visitors pick a product she has marketed and get a one sentence explanation while a wall of patterned tiles rearranges, then read four case studies, class projects, articles, experience and contact details. Blue, navy and amber geometric tile design.">
+<meta name="claude:search" content="Personal marketing portfolio of Aayushi Patel. Visitors pick a product she has marketed and get a one sentence explanation while the picture beside it changes to match, then read four case studies, class projects, articles, experience and contact details. Blue, navy and amber geometric tile design.">
 <meta name="description" content="Aayushi Patel markets things that are hard to explain: tiles, earplugs, yachts, now sterile injectables. Case studies in paid media, go to market strategy, research and events.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aayushipatel5418-bit.github.io/">
@@ -46,21 +46,19 @@ svg{display:block}
 /* opening */
 .hero{background:var(--pale);display:grid;grid-template-columns:minmax(0,1fr) 40vw;min-height:min(calc(100svh - 64px),860px)}
 .say{padding:clamp(28px,5vh,64px) clamp(24px,4vw,64px) clamp(32px,5vh,64px) max(var(--gut),calc((100vw - 1320px)/2 + var(--gut)));display:flex;flex-direction:column;justify-content:center}
-.say h1{font-size:clamp(38px,5.5vw,88px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
-.say h1 button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:.26em;cursor:pointer;padding:.05em 0;white-space:nowrap}
+.say h1{font-size:clamp(38px,5.9vw,96px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+.say h1 button{all:unset;box-sizing:border-box;display:block;width:fit-content;cursor:pointer;padding:.05em 0;white-space:nowrap}
 .say h1 button:focus-visible{outline:4px solid var(--blue);outline-offset:4px;border-radius:4px}
-.say h1 svg{width:.74em;height:.74em;flex:none;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
-.say h1 button:hover svg{transform:rotate(90deg)}
-.say h1 button[aria-pressed=true] svg{transform:rotate(90deg) scale(1.18)}
+.say h1 button span{text-decoration:underline;text-decoration-thickness:.045em;text-underline-offset:.12em;text-decoration-color:var(--sky)}
+.say h1 button:hover span{text-decoration-color:var(--blue)}
 .say h1 button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em;text-decoration-color:var(--amber)}
 .line{font-size:clamp(20px,1.9vw,28px);line-height:1.3;font-weight:600;color:var(--blue);margin-top:26px}
 .tell{margin-top:18px;min-height:5.2em;max-width:34em;font-size:18px}
 .tell p{text-wrap:pretty}
-.wall{overflow:hidden;position:relative}
-.wall div{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);align-content:start;grid-auto-rows:max-content}
-.wall svg{width:calc(100% + 1px);aspect-ratio:1;margin-bottom:-1px}
-.wall svg.turn{animation:turn .46s ease-in-out}
-@keyframes turn{50%{transform:scaleX(0)}}
+.show{position:relative;overflow:hidden;background:var(--sky)}
+.show>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.show>.on{opacity:1}
+.show img:first-child{object-position:50% 18%}
 
 /* case studies */
 .intro{padding-block:clamp(72px,9vw,130px) clamp(36px,4vw,60px)}
@@ -74,8 +72,18 @@ svg{display:block}
 .case dt{font-weight:700}
 .case dd{max-width:38em}
 .count{margin-top:30px}
+.sum{margin-top:26px}
+.sum b{display:block;font-size:clamp(36px,4.3vw,60px);line-height:1;letter-spacing:-.035em;font-weight:800}
+.sum span{display:block;font-size:20px;font-weight:600;margin-top:8px}
+.sum+.count{margin-top:22px}
 .count svg{width:100%;height:auto}
 .count figcaption{margin-top:14px;font-size:16px;font-weight:500;max-width:30em}
+.pics{grid-column:1/-1;display:grid;gap:clamp(12px,1.6vw,22px);margin-top:clamp(0px,1vw,16px)}
+.pics img{display:block;width:100%;object-fit:cover}
+.pics figcaption{margin-top:10px;font-size:16px;font-weight:500}
+.three{grid-template-columns:1.5fr 1.1fr .8fr}
+.three img{height:clamp(200px,28vw,378px)}
+.one img{height:clamp(210px,31vw,410px);object-position:35% 50%}
 .c-med{background:var(--navy);color:var(--white)}
 .c-sax{background:var(--white)}
 .c-pax{background:var(--amber)}
@@ -109,11 +117,9 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
 /* about */
 .about{padding-block:clamp(72px,9vw,130px)}
 .about .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
-.face{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--amber)}
-.face svg,.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .about .txt p{margin-top:18px;max-width:38em}
 .about .txt h2+p{margin-top:26px}
-.about blockquote{margin:36px 0 0;font-size:clamp(23px,2.5vw,34px);line-height:1.25;font-weight:700;letter-spacing:-.02em;color:var(--blue);text-wrap:balance}
+.about blockquote{margin:0;font-size:clamp(25px,2.7vw,38px);line-height:1.25;font-weight:700;letter-spacing:-.02em;color:var(--blue);text-wrap:balance}
 
 /* experience */
 .exp{background:var(--pale);padding-block:clamp(72px,9vw,130px)}
@@ -143,11 +149,9 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
 @media(max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);min-height:0}
   .say{padding-inline:var(--gut)}
-  .say h1{font-size:clamp(30px,9.1vw,68px)}
-  .wall{height:40vw}
-  .wall div{grid-template-columns:repeat(10,1fr)}
+  .say h1{font-size:clamp(32px,10.4vw,72px)}
+  .show{aspect-ratio:1}
   .case .in,.ask .in,.write .top,.about .in,.eps{grid-template-columns:minmax(0,1fr)}
-  .face{max-width:380px;width:100%}
   .trio{grid-template-columns:minmax(0,1fr)}
   .rows li{grid-template-columns:minmax(0,1fr)}
   details div{padding-right:0}
@@ -156,6 +160,7 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
   .bar ul{gap:14px}.bar ul a{font-size:16px}.bar .me{font-size:17px}
   .bar .hide{display:none}
   .eps a{flex-direction:column;gap:2px}
+  .three{grid-template-columns:minmax(0,1fr)}.three img{height:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -164,9 +169,7 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="tiles" viewBox="0 0 100 100"><path fill="#FFB627" d="M0 0h100v100H0z"/><circle cx="50" cy="50" r="50" fill="#14284B"/><circle cx="50" cy="50" r="18" fill="#A9CDFF"/><path fill="#fff" d="M0 0h15L0 15zM100 0v15L85 0zM0 100V85l15 15zM100 100H85l15-15z"/></symbol>
-  <symbol id="earplugs" viewBox="0 0 100 100"><path fill="#A9CDFF" d="M0 0h100v100H0z"/><circle cx="50" cy="50" r="50" fill="#2450B8"/><circle cx="50" cy="50" r="39" fill="#fff"/><circle cx="50" cy="50" r="28" fill="#2450B8"/><circle cx="50" cy="50" r="17" fill="#FFB627"/></symbol>
   <symbol id="yachts" viewBox="0 0 100 100"><path fill="#2450B8" d="M0 0h100v100H0z"/><path fill="#fff" d="M0 50a50 50 0 0 1 100 0z"/><path fill="#A9CDFF" d="M22 50a28 28 0 0 1 56 0z"/><path fill="#A9CDFF" d="M0 100V50a50 50 0 0 1 50 50zM100 100V50a50 50 0 0 0-50 50z"/><path fill="#14284B" d="M0 100V78a22 22 0 0 1 22 22zM100 100V78a22 22 0 0 0-22 22z"/></symbol>
-  <symbol id="injectables" viewBox="0 0 100 100"><path fill="#14284B" d="M0 0h100v100H0z"/><path fill="#fff" d="M46 46H25A21 21 0 1 1 46 25z"/><path fill="#fff" d="M54 54h21a21 21 0 1 1-21 21z"/><path fill="#FFB627" d="M54 46V25a21 21 0 1 1 21 21z"/><path fill="#A9CDFF" d="M46 54v21a21 21 0 1 1-21-21z"/></symbol>
   <symbol id="plus" viewBox="0 0 26 26"><path fill="currentColor" d="M11 1h4v10h10v4H15v10h-4V15H1v-4h10z"/></symbol>
 </svg>
 
@@ -179,28 +182,33 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
 <section class="hero">
   <div class="say">
     <h1>
-      <button type="button" data-k="tiles" aria-pressed="false"><svg aria-hidden="true"><use href="#tiles"/></svg><span>Tiles.</span></button>
-      <button type="button" data-k="earplugs" aria-pressed="false"><svg aria-hidden="true"><use href="#earplugs"/></svg><span>Earplugs.</span></button>
-      <button type="button" data-k="yachts" aria-pressed="false"><svg aria-hidden="true"><use href="#yachts"/></svg><span>Yachts.</span></button>
-      <button type="button" data-k="injectables" aria-pressed="false"><svg aria-hidden="true"><use href="#injectables"/></svg><span>Sterile injectables.</span></button>
+      <button type="button" data-k="tiles" aria-pressed="false"><span>Tiles.</span></button>
+      <button type="button" data-k="earplugs" aria-pressed="false"><span>Earplugs.</span></button>
+      <button type="button" data-k="yachts" aria-pressed="false"><span>Yachts.</span></button>
+      <button type="button" data-k="injectables" aria-pressed="false"><span>Sterile injectables.</span></button>
     </h1>
     <p class="line">If it’s hard to explain, I’ve probably marketed it.</p>
     <div class="tell" aria-live="polite"><p id="tell">I’m Aayushi, a healthcare marketer in Arizona working across paid media, events, research and strategy. Pick any of the four and I’ll explain it in a breath.</p></div>
   </div>
-  <div class="wall" aria-hidden="true"><div id="wall"><svg><use href="#tiles"/></svg><svg><use href="#injectables"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#tiles"/></svg><svg><use href="#yachts"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#yachts"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#tiles"/></svg><svg><use href="#injectables"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#yachts"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#injectables"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#tiles"/></svg><svg><use href="#yachts"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#yachts"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#tiles"/></svg><svg><use href="#injectables"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#yachts"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#injectables"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#tiles"/></svg><svg><use href="#yachts"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#yachts"/></svg></div></div>
+  <div class="show">
+    <img class="on" src="photo.jpg" alt="Aayushi Patel">
+    <svg data-v="tiles" preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 500" role="img" aria-label="A wall of patterned floor tiles"><use href="#tiles" x="0" y="0" width="100" height="100"/><use href="#tiles" x="0" y="100" width="100" height="100"/><use href="#tiles" x="0" y="200" width="100" height="100"/><use href="#tiles" x="0" y="300" width="100" height="100"/><use href="#tiles" x="0" y="400" width="100" height="100"/><use href="#tiles" x="100" y="0" width="100" height="100"/><use href="#tiles" x="100" y="100" width="100" height="100"/><use href="#tiles" x="100" y="200" width="100" height="100"/><use href="#tiles" x="100" y="300" width="100" height="100"/><use href="#tiles" x="100" y="400" width="100" height="100"/><use href="#tiles" x="200" y="0" width="100" height="100"/><use href="#tiles" x="200" y="100" width="100" height="100"/><use href="#tiles" x="200" y="200" width="100" height="100"/><use href="#tiles" x="200" y="300" width="100" height="100"/><use href="#tiles" x="200" y="400" width="100" height="100"/><use href="#tiles" x="300" y="0" width="100" height="100"/><use href="#tiles" x="300" y="100" width="100" height="100"/><use href="#tiles" x="300" y="200" width="100" height="100"/><use href="#tiles" x="300" y="300" width="100" height="100"/><use href="#tiles" x="300" y="400" width="100" height="100"/></svg>
+    <img data-v="earplugs" src="hero-earplug.jpg" alt="Hands holding a blue Paxauris earplug with its clear tip inflated">
+    <img data-v="yachts" src="hero-yacht.jpg" alt="A Saxdor boat moored beside the Saxdor stand">
+  </div>
 </section>
 
 <section id="work">
   <div class="in intro">
     <h2>Four products, one job: make it make sense</h2>
-    <p>Different buyers, different budgets, same question every time: why should anyone care? In the pictures below, every tile stands for something real.</p>
+    <p>Different buyers, different budgets, same question every time: why should anyone care? In the charts below, every tile stands for something real.</p>
   </div>
 
   <article class="case c-med"><div class="in">
     <div>
       <h3>Medivant Healthcare</h3>
       <p class="job">Marketing Associate, July 2026 to now</p>
-      <figure class="count"><svg viewBox="0 0 540 320" role="img" aria-label="Fifteen tiles, one per event"><use href="#injectables" x="0" y="0" width="100" height="100"/><use href="#injectables" x="110" y="0" width="100" height="100"/><use href="#injectables" x="220" y="0" width="100" height="100"/><use href="#injectables" x="330" y="0" width="100" height="100"/><use href="#injectables" x="440" y="0" width="100" height="100"/><use href="#injectables" x="0" y="110" width="100" height="100"/><use href="#injectables" x="110" y="110" width="100" height="100"/><use href="#injectables" x="220" y="110" width="100" height="100"/><use href="#injectables" x="330" y="110" width="100" height="100"/><use href="#injectables" x="440" y="110" width="100" height="100"/><use href="#injectables" x="0" y="220" width="100" height="100"/><use href="#injectables" x="110" y="220" width="100" height="100"/><use href="#injectables" x="220" y="220" width="100" height="100"/><use href="#injectables" x="330" y="220" width="100" height="100"/><use href="#injectables" x="440" y="220" width="100" height="100"/></svg><figcaption>One tile is one event. Fifteen in 2026, each from the first plan to the last follow up.</figcaption></figure>
+      <figure class="count"><svg viewBox="0 0 540 320" role="img" aria-label="Fifteen numbered tiles, one per event"><rect x="0" y="0" width="100" height="100" fill="#FFB627"/><text x="50" y="64" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">1</text><rect x="110" y="0" width="100" height="100" fill="#FFB627"/><text x="160" y="64" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">2</text><rect x="220" y="0" width="100" height="100" fill="#FFB627"/><text x="270" y="64" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">3</text><rect x="330" y="0" width="100" height="100" fill="#FFB627"/><text x="380" y="64" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">4</text><rect x="440" y="0" width="100" height="100" fill="#FFB627"/><text x="490" y="64" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">5</text><rect x="0" y="110" width="100" height="100" fill="#FFB627"/><text x="50" y="174" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">6</text><rect x="110" y="110" width="100" height="100" fill="#FFB627"/><text x="160" y="174" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">7</text><rect x="220" y="110" width="100" height="100" fill="#FFB627"/><text x="270" y="174" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">8</text><rect x="330" y="110" width="100" height="100" fill="#FFB627"/><text x="380" y="174" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">9</text><rect x="440" y="110" width="100" height="100" fill="#FFB627"/><text x="490" y="174" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">10</text><rect x="0" y="220" width="100" height="100" fill="#FFB627"/><text x="50" y="284" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">11</text><rect x="110" y="220" width="100" height="100" fill="#FFB627"/><text x="160" y="284" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">12</text><rect x="220" y="220" width="100" height="100" fill="#FFB627"/><text x="270" y="284" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">13</text><rect x="330" y="220" width="100" height="100" fill="#FFB627"/><text x="380" y="284" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">14</text><rect x="440" y="220" width="100" height="100" fill="#FFB627"/><text x="490" y="284" text-anchor="middle" fill="#14284B" font-size="40" font-weight="800" letter-spacing="-1">15</text></svg><figcaption>One tile is one event. Fifteen in 2026, each from the first plan to the last follow up.</figcaption></figure>
     </div>
     <div>
       <p class="quip">Events are the loudest part of my job. The rest is paid media, competitor research and working out what the numbers are telling us. I also know where the extension cords are.</p>
@@ -226,13 +234,19 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
         <div><dt>What came of it</dt><dd>A numbers led market entry plan for senior leaders, covering positioning, dealers and the tone a luxury yacht maker should take in the U.S. I still do not own a yacht.</dd></div>
       </dl>
     </div>
+    <div class="pics three">
+      <figure><img src="saxdor-stand.jpg" loading="lazy" alt="The Saxdor stand on the dock at a boat show, with a Saxdor boat moored in front"><figcaption>Saxdor at the Fort Lauderdale International Boat Show</figcaption></figure>
+      <figure><img src="saxdor-team.jpg" loading="lazy" alt="Aayushi with a group of five people under the Saxdor banner"><figcaption>With the team at the stand</figcaption></figure>
+      <figure><img src="marinemax.jpg" loading="lazy" alt="Aayushi and a group on the front steps of a MarineMax Yachts dealership"><figcaption>One of our research days at MarineMax</figcaption></figure>
+    </div>
   </div></article>
 
   <article class="case c-pax"><div class="in">
     <div>
       <h3>Paxauris</h3>
       <p class="job">Marketing Intern, May to August 2025</p>
-      <figure class="count"><svg viewBox="0 0 540 320" role="img" aria-label="Fifteen tiles of ten thousand dollars each. The first is the goal."><rect x="0" y="0" width="100" height="100" fill="#14284B"/><text x="50" y="46" text-anchor="middle" fill="#fff" font-size="30" font-weight="800">$10K</text><text x="50" y="72" text-anchor="middle" fill="#fff" font-size="17" font-weight="600">26 min</text><use href="#earplugs" x="110" y="0" width="100" height="100"/><use href="#earplugs" x="220" y="0" width="100" height="100"/><use href="#earplugs" x="330" y="0" width="100" height="100"/><use href="#earplugs" x="440" y="0" width="100" height="100"/><use href="#earplugs" x="0" y="110" width="100" height="100"/><use href="#earplugs" x="110" y="110" width="100" height="100"/><use href="#earplugs" x="220" y="110" width="100" height="100"/><use href="#earplugs" x="330" y="110" width="100" height="100"/><use href="#earplugs" x="440" y="110" width="100" height="100"/><use href="#earplugs" x="0" y="220" width="100" height="100"/><use href="#earplugs" x="110" y="220" width="100" height="100"/><use href="#earplugs" x="220" y="220" width="100" height="100"/><use href="#earplugs" x="330" y="220" width="100" height="100"/><use href="#earplugs" x="440" y="220" width="100" height="100"/></svg><figcaption>One tile is $10K. The first was the whole goal, reached 26 minutes after launch. The rest is what backers added on top, for a total of over $150K.</figcaption></figure>
+      <p class="sum"><b>Over $150K raised</b><span>on a $10K goal</span></p>
+      <figure class="count"><svg viewBox="0 0 540 320" role="img" aria-label="Fifteen tiles counting up from 10 thousand dollars, the goal, to 150 thousand dollars"><rect x="0" y="0" width="100" height="100" fill="#14284B"/><text x="50" y="60" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" letter-spacing="-1">$10K</text><rect x="110" y="0" width="100" height="100" fill="#fff"/><text x="160" y="60" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$20K</text><rect x="220" y="0" width="100" height="100" fill="#fff"/><text x="270" y="60" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$30K</text><rect x="330" y="0" width="100" height="100" fill="#fff"/><text x="380" y="60" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$40K</text><rect x="440" y="0" width="100" height="100" fill="#fff"/><text x="490" y="60" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$50K</text><rect x="0" y="110" width="100" height="100" fill="#fff"/><text x="50" y="170" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$60K</text><rect x="110" y="110" width="100" height="100" fill="#fff"/><text x="160" y="170" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$70K</text><rect x="220" y="110" width="100" height="100" fill="#fff"/><text x="270" y="170" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$80K</text><rect x="330" y="110" width="100" height="100" fill="#fff"/><text x="380" y="170" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$90K</text><rect x="440" y="110" width="100" height="100" fill="#fff"/><text x="490" y="170" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$100K</text><rect x="0" y="220" width="100" height="100" fill="#fff"/><text x="50" y="280" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$110K</text><rect x="110" y="220" width="100" height="100" fill="#fff"/><text x="160" y="280" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$120K</text><rect x="220" y="220" width="100" height="100" fill="#fff"/><text x="270" y="280" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$130K</text><rect x="330" y="220" width="100" height="100" fill="#fff"/><text x="380" y="280" text-anchor="middle" fill="#14284B" font-size="28" font-weight="800" letter-spacing="-1">$140K</text><rect x="440" y="220" width="100" height="100" fill="#14284B"/><text x="490" y="280" text-anchor="middle" fill="#fff" font-size="28" font-weight="800" letter-spacing="-1">$150K</text></svg><figcaption>Each tile adds $10K. The first one was our whole goal, and we reached it 26 minutes after launch. Then the backers kept coming.</figcaption></figure>
     </div>
     <div>
       <p class="quip">Five people, one inflatable earplug, and a Kickstarter clock.</p>
@@ -241,6 +255,9 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
         <div><dt>What I did</dt><dd>We made everything in house and from scratch: strategy, ideas, photos and social media. I built the brand kit in my first week, turned the engineering into plain messages, shot photos and short videos, ran Meta and Google Ads, and pitched 78 journalists in two weeks. Plenty of them said no. We kept going.</dd></div>
         <div><dt>What came of it</dt><dd>The goal was met in 26 minutes, the campaign raised over $150K, and the social audience grew 1,200%. <a href="https://news.asu.edu/b/20260115-tbird-helps-raise-over-150000-hearing-safety-startup-paxauris" target="_blank" rel="noopener">ASU News wrote about it.</a></dd></div>
       </dl>
+    </div>
+    <div class="pics one">
+      <figure><img src="earplug.jpg" loading="lazy" alt="Two hands holding a blue Paxauris earplug with its clear tip inflated"><figcaption>The hard to explain part, inflated.</figcaption></figure>
     </div>
   </div></article>
 
@@ -314,14 +331,13 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
 </div></section>
 
 <section class="about" id="about"><div class="in">
-  <div class="face"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 400 500" aria-hidden="true"><use href="#tiles" x="0" y="0" width="100" height="100"/><use href="#tiles" x="0" y="100" width="100" height="100"/><use href="#tiles" x="0" y="200" width="100" height="100"/><use href="#tiles" x="0" y="300" width="100" height="100"/><use href="#tiles" x="0" y="400" width="100" height="100"/><use href="#tiles" x="100" y="0" width="100" height="100"/><use href="#tiles" x="100" y="100" width="100" height="100"/><use href="#tiles" x="100" y="200" width="100" height="100"/><use href="#tiles" x="100" y="300" width="100" height="100"/><use href="#tiles" x="100" y="400" width="100" height="100"/><use href="#tiles" x="200" y="0" width="100" height="100"/><use href="#tiles" x="200" y="100" width="100" height="100"/><use href="#tiles" x="200" y="200" width="100" height="100"/><use href="#tiles" x="200" y="300" width="100" height="100"/><use href="#tiles" x="200" y="400" width="100" height="100"/><use href="#tiles" x="300" y="0" width="100" height="100"/><use href="#tiles" x="300" y="100" width="100" height="100"/><use href="#tiles" x="300" y="200" width="100" height="100"/><use href="#tiles" x="300" y="300" width="100" height="100"/><use href="#tiles" x="300" y="400" width="100" height="100"/></svg><img src="photo.jpg" alt="Aayushi Patel" onerror="this.remove()"></div>
+  <blockquote>I view brands not as static logos, but as living conversations, built through data, shaped by storytelling, and scaled through strategy.</blockquote>
   <div class="txt">
     <h2>Hi, I’m Aayushi</h2>
     <p>People ask what connects tiles, earplugs, yachts and sterile injectables. Every one of them is hard to explain, and explaining hard things is my favorite part of the job.</p>
     <p>I started in Gujarat with an MBA and a job marketing tile. Then I moved to Arizona for a Master of Global Management at Thunderbird, joined a five person startup for a summer, spent an autumn asking people about boats, and landed in healthcare.</p>
     <p>Hand me a product nobody has heard of and I’ll go and talk to people until there is a strategy. Hand me an established one and I’ll live in its data until I find the next bit of growth. I enjoy both equally.</p>
     <p>I like the research as much as the headline. I will check a figure to the dollar, and then try to say it so that nobody needs the spreadsheet. Data earns trust. Story earns action.</p>
-    <blockquote>I view brands not as static logos, but as living conversations, built through data, shaped by storytelling, and scaled through strategy.</blockquote>
     <p>Where I’m headed: leading marketing for healthcare products that people need and few can explain.</p>
     <p>Off the clock I paint pottery and follow Jordans a little too closely. I can be reached in English, <span lang="hi">हिन्दी</span> and <span lang="gu">ગુજરાતી</span>, all native.</p>
   </div>
@@ -363,7 +379,7 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
 </main>
 
 <footer class="hi" id="contact">
-  <div class="strip" aria-hidden="true"><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg><svg><use href="#tiles"/></svg><svg><use href="#earplugs"/></svg><svg><use href="#yachts"/></svg><svg><use href="#injectables"/></svg></div>
+  <div class="strip" aria-hidden="true"><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg><svg><use href="#tiles"/></svg></div>
   <div class="in">
     <h2>Got something hard to explain?</h2>
     <p class="p">A launch, a booth, a brand, or a product your own family still doesn’t understand. Tell me about it.</p>
@@ -371,7 +387,7 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
     <ul>
       <li><a href="https://www.linkedin.com/in/aayushikiritbhaipatel/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://news.asu.edu/b/20260115-tbird-helps-raise-over-150000-hearing-safety-startup-paxauris" target="_blank" rel="noopener">In ASU News</a></li>
-      <li><a href="#top">Back to the tiles</a></li>
+      <li><a href="#top">Back to the top</a></li>
     </ul>
     <small>© Aayushi Patel, Tempe, Arizona</small>
   </div>
@@ -385,29 +401,14 @@ details .how{margin-top:12px;color:var(--soft);font-size:16px}
     yachts:"Nobody needs one. So the real question is what makes a person want this one, and I ran 200+ surveys and interviews to find out.",
     injectables:"Medicine that goes straight into the body skips its natural defenses, so it has to be made free of germs. Hospitals are buying that certainty."
   };
-  const wall=document.getElementById('wall'),tell=document.getElementById('tell');
-  const cells=[...wall.querySelectorAll('svg')],start=cells.map(c=>c.firstElementChild.getAttribute('href'));
-  const first=tell.textContent,btns=[...document.querySelectorAll('.say h1 button')];
-  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let run=0;
-  const lay=k=>{
-    const me=++run,cols=getComputedStyle(wall).gridTemplateColumns.split(' ').length;
-    cells.forEach((c,i)=>{
-      const to=k?'#'+k:start[i],u=c.firstElementChild;
-      if(still){u.setAttribute('href',to);return}
-      const wait=((i%cols)+Math.floor(i/cols))*45;
-      setTimeout(()=>{
-        if(me!==run||u.getAttribute('href')===to)return;
-        c.classList.remove('turn');void c.getBoundingClientRect();c.classList.add('turn');
-        setTimeout(()=>me===run&&u.setAttribute('href',to),230);
-      },wait);
-    });
-  };
+  const tell=document.getElementById('tell'),first=tell.textContent;
+  const btns=[...document.querySelectorAll('.say h1 button')],pics=[...document.querySelectorAll('.show>*')];
   btns.forEach(b=>b.addEventListener('click',()=>{
     const on=b.getAttribute('aria-pressed')!=='true';
     btns.forEach(x=>x.setAttribute('aria-pressed',x===b&&on));
     tell.textContent=on?say[b.dataset.k]:first;
-    lay(on?b.dataset.k:null);
+    const pick=on&&pics.find(p=>p.dataset.v===b.dataset.k)||pics[0];
+    pics.forEach(p=>p.classList.toggle('on',p===pick));
   }));
 }
 </script>
